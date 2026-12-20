@@ -37,8 +37,9 @@ export default function App() {
     const otherExpenses = data.movements.filter(m=>m.type==="expense"&&!["Custo Fixo","Custo Variável / Compra de Stock","Despesa Pessoal Misturada"].includes(m.category)).reduce((s,m)=>s+num(m.amount),0);
     const movementExpenses = fixedMovements+variableMovements+personal+otherExpenses;
     const totalIncome = productRevenue+income;
-    const fixedCosts = fixedProfile+fixedMovements;
-    const net = totalIncome-productCost-fixedProfile-personal-otherExpenses; // Stock purchases are cash outflows; COGS is recognised through units sold.
+    const fixedCosts = fixedProfile > 0 ? fixedProfile : fixedMovements;
+    const fixedExpenseForProfit = fixedProfile > 0 ? fixedProfile : fixedMovements;
+    const net = totalIncome-productCost-fixedExpenseForProfit-personal-otherExpenses; // Stock purchases are cash outflows; COGS is recognised through units sold.
     const hours = data.products.reduce((s,p)=>s+num(p.hours),0);
     const margin = productRevenue>0?contribution/productRevenue:0;
     const dailyBreakEven = margin>0&&num(b.workingDays)>0?fixedCosts/margin/num(b.workingDays):0;
