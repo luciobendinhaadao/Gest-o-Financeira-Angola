@@ -14,7 +14,7 @@
 - Ganho estimado por hora (lucro mensal estimado dividido pelas horas semanais × 4,33).
 - Ponto de equilíbrio diário estimado com base na margem registada e custos fixos.
 
-**Nota contabilística:** compras de stock são tratadas como saídas de caixa, não como custo integral do período; o custo dos produtos vendidos é calculado pelo custo unitário × unidades vendidas. Assim evita-se contar a mesma mercadoria duas vezes no cálculo do lucro. Custos fixos do perfil são usados no cálculo do lucro; não duplique os mesmos custos no livro de movimentos.
+**Nota contabilística:** compras de stock são tratadas como saídas de caixa, não como custo integral do período; o custo dos produtos vendidos é calculado pelo custo unitário × unidades vendidas. Assim evita-se contar a mesma mercadoria duas vezes no cálculo do lucro. Se existir pelo menos um custo fixo no perfil, o total do perfil é usado no lucro; caso contrário, o sistema usa os movimentos classificados como custo fixo. Não duplique custos fixos entre as duas áreas. Não registe as mesmas vendas simultaneamente na coluna de unidades vendidas e como entradas de movimentos.
 
 ## Executar localmente
 ```bash
