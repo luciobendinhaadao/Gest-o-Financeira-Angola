@@ -38,7 +38,7 @@ export default function App() {
     const movementExpenses = fixedMovements+variableMovements+personal+otherExpenses;
     const totalIncome = productRevenue+income;
     const fixedCosts = fixedProfile+fixedMovements;
-    const net = totalIncome-productCost-movementExpenses-fixedProfile;
+    const net = totalIncome-productCost-fixedProfile-personal-otherExpenses; // Stock purchases are cash outflows; COGS is recognised through units sold.
     const hours = data.products.reduce((s,p)=>s+num(p.hours),0);
     const margin = productRevenue>0?contribution/productRevenue:0;
     const dailyBreakEven = margin>0&&num(b.workingDays)>0?fixedCosts/margin/num(b.workingDays):0;
