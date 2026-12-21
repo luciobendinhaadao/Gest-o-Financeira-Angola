@@ -9,7 +9,7 @@ Deno.serve(async(req:Request)=>{
   const token=authHeader.replace(/^Bearer\\s+/i,"");
   if(!token)return reply({error:"Inicie sessão para utilizar o Consultor."},401);
   const url=Deno.env.get("SUPABASE_URL")??"";
-  const anon=Deno.env.get("SUPABASE_ANON_KEY")??Deno.env.get("SUPABASE_PUBLISHABLE_KEY")??"";
+  let anon=Deno.env.get("SUPABASE_ANON_KEY")??Deno.env.get("SUPABASE_PUBLISHABLE_KEY")??"";if(!anon){try{const names=JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")??"{}");const envName=names.default;if(envName)anon=Deno.env.get(envName)??""}catch{}}
   const key=Deno.env.get("GEMINI_API_KEY")??"";
   const model=Deno.env.get("GEMINI_MODEL")??"gemini-3.5-flash-lite";
   if(!url||!anon)return reply({error:"Configuração do serviço indisponível."},503);
