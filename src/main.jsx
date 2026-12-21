@@ -3,8 +3,12 @@ import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./style.css";
 
+// The previous cache-first worker could keep serving stale app bundles.
+// Register the one-time cleanup worker; it clears the LucroPro cache and unregisters itself.
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+  });
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(
