@@ -73,3 +73,29 @@
  .plan-stage-time,.plan-section h3{color:#175b39!important}
  .plan-signature{margin-top:16px}
 }
+
+
+/* Actual chess lesson content */
+.lesson-material{background:#fbfdfb;border:1px solid #dce9df;border-radius:12px;padding:18px;margin:18px 0}
+.material-heading{display:flex;align-items:flex-start;gap:10px;color:#17633f;margin-bottom:14px}
+.material-heading>svg{flex:none;margin-top:2px}
+.material-heading h3{margin:0 0 5px;color:#175d3a;font:800 16px Manrope}
+.material-heading p{margin:0;color:#748278;font-size:10px;line-height:1.6}
+.material-intro{background:#eaf4ed;border-left:4px solid #28764a;border-radius:8px;padding:13px;margin:12px 0 17px}
+.material-intro>b,.material-concept>b{font-size:12px;color:#205f3b}
+.material-intro p,.material-concept p,.material-example p{font-size:12px;line-height:1.85;color:#46584c;margin:6px 0 0}
+.lesson-material h4{font:750 12px Manrope;color:#263c2e;margin:17px 0 8px}
+.material-concept{padding:10px 0;border-bottom:1px solid #e8eee9}
+.material-example{padding:13px;margin:12px 0;background:#fff;border:1px solid #e3ebe5;border-radius:9px}
+.material-example>b{display:flex;align-items:center;gap:7px;color:#236b45;font-size:11px}
+.material-questions{padding-left:20px;color:#46584c;font-size:11px;line-height:1.8}
+.material-questions li{padding:6px 0}
+.material-questions details{margin:5px 0 0 0}
+.material-questions summary{color:#237348;font-size:10px;font-weight:700;cursor:pointer}
+.material-questions details p{margin:4px 0;padding:8px;background:#eff7f1;border-radius:7px;font-size:10px}
+@media print{
+ .lesson-material{background:#fff!important;border:1px solid #bbb!important;break-inside:auto}
+ .material-intro,.material-example{background:#fff!important}
+ .material-concept,.material-questions li{break-inside:avoid}
+ .material-questions details p{display:block!important}
+}
