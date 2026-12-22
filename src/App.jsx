@@ -8,7 +8,8 @@ const KEY="lucropro_universal_v3";
 const today=()=>new Date().toISOString().slice(0,10);
 const monthNow=()=>today().slice(0,7);
 const money=n=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:0}).format(Number(n)||0)+" Kz";
-const amount=v=>Math.max(0,Number(v)||0);\nconst withTimeout=(promise,ms=12000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("A ligação demorou demasiado. Verifique a internet e tente novamente.")),ms))]);
+const amount=v=>Math.max(0,Number(v)||0);
+const withTimeout=(promise,ms=12000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("A ligação demorou demasiado. Verifique a internet e tente novamente.")),ms))]);
 const empty={academy:{name:"A minha academia",address:"",phone:""},students:[],lessons:[],payments:[],expenses:[],planSessions:[],legacyArchive:null};
 function normalize(raw){
  if(!raw||typeof raw!=="object")return empty;
