@@ -25,3 +25,51 @@
 .manual-timeline span{font-size:10px;color:#67756b}
 .manual-footer{text-align:center;color:#98a39b;font-size:9px;line-height:1.8;padding:12px 0 20px;letter-spacing:.4px}
 @media(max-width:380px){.bottom-nav button{font-size:7px}.manual-timeline{grid-template-columns:1fr}}
+
+/* LBA lesson plans */
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bottom-nav button{font-size:8px}
+.plan-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px}
+.filter-chip{border:1px solid #dfe8e1;background:#fff;color:#65746a;border-radius:30px;padding:8px 11px;font-size:10px;white-space:nowrap}
+.filter-chip.active{background:#e8f3eb;border-color:#9fc9aa;color:#17633f;font-weight:800}
+.plan-list-item{display:flex;align-items:center;gap:11px;width:100%;padding:13px 2px;border:0;border-top:1px solid #edf1ed;background:#fff;text-align:left;color:#718077}
+.plan-list-item.selected{background:#f4f9f5}
+.plan-code{display:grid;place-items:center;width:42px;height:38px;border-radius:10px;background:#eaf3ec;color:#17633f;font-size:11px;font-weight:800;flex:none}
+.plan-list-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.plan-list-copy b{font-size:12px;color:#25382c}
+.plan-list-copy small{font-size:10px;color:#859188}
+.plan-detail{padding:24px}
+.plan-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:17px;border-bottom:1px solid #e8eee9}
+.plan-detail-head h2{font:800 23px Manrope;color:#1d3024;margin:7px 0}
+.plan-detail-head p{font-size:12px;line-height:1.7;color:#66756b;margin:0;max-width:650px}
+.plan-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-bottom:1px solid #e8eee9}
+.plan-meta span{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#43564a}
+.plan-meta b{font-size:9px;color:#87938a;text-transform:uppercase;letter-spacing:.6px}
+.plan-section{padding:17px 0;border-bottom:1px solid #edf1ed}
+.plan-section h3,.plan-teacher-record h3{font:750 14px Manrope;color:#236b45;margin:0 0 10px}
+.plan-section p{font-size:11px;line-height:1.8;color:#58685e;margin:6px 0}
+.plan-section ol{padding-left:20px;font-size:11px;line-height:1.9;color:#58685e}
+.plan-stage{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:11px 0;border-top:1px solid #f0f3f0}
+.plan-stage-time{font-size:10px;font-weight:800;color:#17633f;padding-top:2px}
+.plan-stage b{font-size:11px;color:#2c3c31}
+.plan-stage p{margin:4px 0 0}
+.plan-teacher-record{padding:17px 0;display:grid;gap:11px}
+.plan-teacher-record label{display:grid;gap:6px;font-size:10px;font-weight:700;color:#536258}
+.plan-teacher-record select,.plan-teacher-record textarea{width:100%;border:1px solid #dfe7e1;border-radius:9px;padding:11px 12px;background:#fff;color:#26372d;font:inherit;font-size:12px}
+.plan-signature{text-align:center;padding:14px 0 0;font-size:8px;letter-spacing:.8px;color:#93a097}
+@media(max-width:700px){.bottom-nav button{font-size:7px}.plan-detail{padding:17px}.plan-detail-head{flex-direction:column}.plan-detail-head h2{font-size:20px}.plan-meta{gap:4px}.plan-stage{grid-template-columns:55px 1fr}}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important}
+ body *{visibility:hidden!important}
+ .plan-detail,.plan-detail *{visibility:visible!important}
+ .plan-detail{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+ .plan-detail .no-print{display:none!important}
+ .plan-detail-head{display:block}
+ .plan-detail-head h2{font-size:22pt}
+ .plan-detail-head p,.plan-section p,.plan-section li{font-size:10pt;color:#222}
+ .plan-section{break-inside:avoid}
+ .plan-stage{break-inside:avoid}
+ .plan-stage-time,.plan-section h3{color:#175b39!important}
+ .plan-signature{margin-top:16px}
+}
