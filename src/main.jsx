@@ -13,12 +13,6 @@ class AppErrorBoundary extends React.Component {
   }
 }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
-  });
-}
-
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode><AppErrorBoundary><App /></AppErrorBoundary></React.StrictMode>
 );
