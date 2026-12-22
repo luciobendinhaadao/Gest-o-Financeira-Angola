@@ -65,7 +65,7 @@ export const lessonContent = {
    ["Peça indefesa","É uma peça que não está protegida por outra peça amiga. Pode tornar-se alvo de captura ou combinação."],
    ["Verificação","Uma ameaça só funciona se o lance for legal e se o adversário não tiver uma resposta melhor."]
   ],
-  demo:"Coloque um cavalo branco em e5, rei preto em g8 e torre preta em f7. O cavalo em e5 ataca simultaneamente f7 e g6? Faça o aluno verificar os saltos do cavalo no tabuleiro e identificar os alvos reais. Ajuste as peças para que o garfo escolhido ataque dois alvos efectivamente ocupados; nunca ensine um garfo sem confirmar as casas atacadas.",
+  demo:"Coloque um cavalo branco em e5, uma torre preta em f7 e uma dama preta em g6; coloque o rei preto em a8, longe dos alvos. O cavalo em e5 ataca simultaneamente a torre em f7 e a dama em g6. Pergunte ao aluno qual das duas peças adversárias está ameaçada e por que é difícil salvar ambas com um único lance.",
   example:"Método de pensamento: 1) Que peça minha pode criar duas ameaças? 2) Quais são os dois alvos? 3) O adversário pode capturar essa peça ou dar uma ameaça mais forte? 4) O que ganho depois da resposta?",
   check:["O que é um ataque duplo?","O que significa peça indefesa?","Porque devemos calcular a resposta do adversário?"],
   answers:["Um lance que cria duas ameaças ao mesmo tempo.","Uma peça sem protecção de outra peça amiga.","Porque a ameaça pode não funcionar se houver uma resposta mais forte."],
