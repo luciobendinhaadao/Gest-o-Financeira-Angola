@@ -6,7 +6,7 @@ import {saveWorkspace,loadWorkspace} from "./storage.js";
 import {Activity,Users,CalendarDays,Wallet,Plus,CheckCircle2,Search,ChevronRight,Trash2,LogOut,GraduationCap,Receipt,Clock,BookOpen,ShieldCheck,Target,Trophy,Heart,Menu,X} from "lucide-react";
 
 const KEY="lucropro_universal_v3";
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const monthNow=()=>today().slice(0,7);
 const money=n=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:0}).format(Number(n)||0)+" Kz";
 const amount=v=>Math.max(0,Number(v)||0);
