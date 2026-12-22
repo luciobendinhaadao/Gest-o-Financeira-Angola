@@ -27,7 +27,9 @@
               const registrations = await navigator.serviceWorker.getRegistrations();
               const appBase = new URL("./", location.href).pathname;
               for (const registration of registrations) {
-                const workerScripts = [registration.active, registration.waiting, registration.installing].filter(Boolean).map(worker => worker.scriptURL);\n                const belongsToApp = registration.scope.startsWith(location.origin + appBase) || workerScripts.some(script => script.startsWith(location.origin + appBase));\n                if (belongsToApp) {
+                const workerScripts = [registration.active, registration.waiting, registration.installing].filter(Boolean).map(worker => worker.scriptURL);
+                const belongsToApp = registration.scope.startsWith(location.origin + appBase) || workerScripts.some(script => script.startsWith(location.origin + appBase));
+                if (belongsToApp) {
                   await registration.unregister();
                   changed = true;
                 }
@@ -53,7 +55,8 @@
       })();
       window.setTimeout(() => {
         const root = document.getElementById("root");
-        if (root && !root.hasChildNodes()) {\n          const reason = window.__lbaScriptFailed ? "O Safari não conseguiu descarregar o ficheiro JavaScript principal." : "O código da aplicação não chegou a iniciar no navegador.";
+        if (root && !root.hasChildNodes()) {
+          const reason = window.__lbaScriptFailed ? "O Safari não conseguiu descarregar o ficheiro JavaScript principal." : "O código da aplicação não chegou a iniciar no navegador.";
           root.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#f1f6f2;font:14px system-ui;color:#24352a"><section style="max-width:420px;background:white;padding:24px;border-radius:16px"><h2>Não foi possível carregar a Academia de Xadrez LBA</h2><p>'+reason+' Os dados guardados neste dispositivo continuam intactos.</p><button onclick="location.reload()" style="background:#17633f;color:white;border:0;border-radius:8px;padding:12px 16px">Tentar novamente</button></section></main>';
         }
       }, 7000);
