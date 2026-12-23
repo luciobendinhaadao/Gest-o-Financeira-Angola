@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -27,6 +27,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # O HTML-fonte é preservado separadamente; repõe-se antes de cada compilação.
+      - name: Restore Vite source HTML
+        run: cp index.source.html index.html
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -72,6 +76,24 @@ jobs:
           }
           console.log('Artefacto LBA validado:', assets.join(', '));
           NODE
+
+      # Mantém também a raiz da branch main pronta para Pages configurado por branch.
+      # Isto evita que o Safari receba ./src/main.jsx em vez do bundle compilado.
+      - name: Publish compiled site to branch root
+        run: |
+          rm -rf assets
+          cp -R dist/assets ./assets
+          cp dist/index.html ./index.html
+          cp dist/manifest.webmanifest ./manifest.webmanifest
+          cp dist/sw.js ./sw.js
+          cp dist/icon.svg ./icon.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets manifest.webmanifest sw.js icon.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish compiled LBA site to branch root"
+            git push
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
