@@ -1,4 +1,4 @@
-name: Deploy LucroPro to GitHub Pages
+name: Deploy Academia de Xadrez LBA to GitHub Pages
 
 on:
   push:
@@ -10,26 +10,69 @@ permissions:
   pages: write
   id-token: write
 
+# Não cancelar uma publicação que já começou. Evita deixar o site entre versões.
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
       - name: Test financial calculations
         run: npm test
+
       - name: Build
         run: npm run build
+
+      # Impede publicar um dist vazio, incompleto ou a página-fonte do Vite.
+      - name: Verify Pages artifact
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const root = 'dist';
+          const htmlPath = join(root, 'index.html');
+          if (!existsSync(htmlPath)) throw new Error('dist/index.html não foi gerado.');
+
+          const html = readFileSync(htmlPath, 'utf8');
+          if (!html.includes('Academia de Xadrez LBA')) {
+            throw new Error('O título da Academia LBA não está no HTML publicado.');
+          }
+          if (html.includes('./src/main.jsx')) {
+            throw new Error('O artefacto contém a entrada-fonte do Vite, não o bundle compilado.');
+          }
+
+          const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)]
+            .map(match => match[1])
+            .filter(path => path.startsWith('./') || path.startsWith('/'));
+          if (assets.length === 0) throw new Error('Nenhum ficheiro JS/CSS compilado foi referenciado.');
+          for (const asset of assets) {
+            const relative = asset.replace(/^\.\//, '').replace(/^\//, '');
+            if (!existsSync(join(root, relative))) {
+              throw new Error(`Ficheiro compilado em falta: ${asset}`);
+            }
+          }
+
+          if (!existsSync(join(root, 'manifest.webmanifest'))) {
+            throw new Error('Manifesto PWA em falta.');
+          }
+          console.log('Artefacto LBA validado:', assets.join(', '));
+          NODE
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -40,6 +83,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
