@@ -1,0 +1,12 @@
+{
+  "name": "Academia de Xadrez LBA",
+  "short_name": "Academia LBA",
+  "description": "O caderno de contas do empresário angolano, com um consultor lá dentro.",
+  "lang": "pt-AO",
+  "start_url": "/Gest-o-Financeira-Angola/",
+  "scope": "/Gest-o-Financeira-Angola/",
+  "display": "standalone",
+  "background_color": "#F5F0E6",
+  "theme_color": "#F5F0E6",
+  "icons": [{ "src": "/Gest-o-Financeira-Angola/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
